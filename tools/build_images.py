@@ -3,7 +3,6 @@
 Usage: python3 -I build_images.py <source_dir> <out_dir>
 Crops are fractions of the original frame (x0, y0, x1, y1).
 An optional fifth value in a crop rotates the frame first (degrees, clockwise) to level it.
-A soft blur covers a colleague's face in the hero shot.
 The cafe-table photo has two waste bins standing against the left chair; remove_bins() paints
 them out (wall, baseboard and carpet are rebuilt from the same photo) so both chairs fit in frame.
 Needs Pillow, NumPy and SciPy.
@@ -133,7 +132,7 @@ def remove_bins(im):
 # name: (source file, crop, [blurs], [output widths])
 SPEC = {
     "hero":       ("IMG_5573.jpeg", (0.00, 0.00, 1.00, 0.80),
-                   [((0.556, 0.328, 0.583, 0.376), 16, "ellipse")],  # colleague's face
+                   [],
                    [1800, 900]),
     "window-desk": ("IMG_5568.jpeg", (0.30, 0.12, 0.97, 0.80, 2.2), [], [1600, 800]),
     "meeting-table": ("IMG_5569.jpeg", (0.155, 0.06, 0.90, 0.92), [], [1600, 800]),

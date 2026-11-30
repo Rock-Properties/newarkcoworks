@@ -241,14 +241,12 @@ a, .btn { letter-spacing: 0.04em; }
 .hero-visual { position: relative; }
 
 .hero-photo {
-  /* the photo runs off the right edge of the screen */
-  --bleed: max(var(--gutter), calc((100vw - 78rem) / 2 + var(--gutter)));
-  width: calc(100% + var(--bleed));
-  max-width: none;
+  /* the photo stops at the page's right margin, like the text on the left */
+  width: 100%;
   aspect-ratio: 7 / 5;
   object-fit: cover;
   object-position: 35% 50%;
-  border-radius: 6px 0 0 6px;
+  border-radius: 6px;
 }
 
 /* The membership card: the one loud thing on the page */
