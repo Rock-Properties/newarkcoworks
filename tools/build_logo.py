@@ -758,9 +758,7 @@ def tile(size, radius, ground=BLUE, over_=4):
 
 
 def name_font(px):
-    f = ImageFont.truetype(os.path.join(SITE, "fonts", "besley-latin-wght-normal.woff2"), round(px))
-    f.set_variation_by_axes([800])
-    return f
+    return ImageFont.truetype(os.path.join(SITE, "fonts", "tex-gyre-adventor-latin-bold.woff2"), round(px))
 
 
 def stacked(mark_h, ink, ground=None, margin=0):

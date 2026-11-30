@@ -2,20 +2,22 @@
    Palette comes from the place itself: the November sky over Broad Street,
    the amber light in the ceiling coves, and plain white walls. */
 
+/* Rock Properties' website (rock.properties) is set in Century Gothic. Century Gothic is a paid
+   font, so visitors who have it installed see it, and everyone else gets TeX Gyre Adventor, a free
+   font of the same design and proportions, served from fonts/ (GUST Font License). */
 @font-face {
-  font-family: "Besley";
+  font-family: "TeX Gyre Adventor";
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
-  src: url("fonts/besley-latin-wght-normal.woff2") format("woff2");
+  src: url("fonts/tex-gyre-adventor-latin-regular.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Libre Franklin";
+  font-family: "TeX Gyre Adventor";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 700;
   font-display: swap;
-  src: url("fonts/libre-franklin-latin-wght-normal.woff2") format("woff2");
+  src: url("fonts/tex-gyre-adventor-latin-bold.woff2") format("woff2");
 }
 
 :root {
@@ -27,8 +29,8 @@
   --white: #ffffff;
   --rule: rgba(13, 27, 64, 0.16);
 
-  --display: "Besley", "Rockwell", "Georgia", serif;
-  --text: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  --display: "Century Gothic", "TeX Gyre Adventor", "Avant Garde", "URW Gothic", Arial, sans-serif;
+  --text: var(--display);
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --band: clamp(4rem, 9vw, 7.5rem);
@@ -199,6 +201,11 @@ a { color: inherit; }
 }
 .masthead .mark { height: var(--logo); margin: 0; }
 
+/* Buttons, the header and every link are set in capitals. */
+a, .btn, .masthead { text-transform: uppercase; }
+a, .btn { letter-spacing: 0.04em; }
+.masthead .wordmark { letter-spacing: 0.03em; }
+
 .mainnav { display: flex; gap: 2rem; }
 .mainnav a {
   text-decoration: none;
@@ -264,6 +271,7 @@ a { color: inherit; }
   box-shadow: 8px 10px 0 rgba(13, 27, 64, 0.55);
   animation: pass-land 700ms cubic-bezier(0.2, 1.3, 0.4, 1) 250ms both;
   --amt: clamp(3.2rem, 5.2vw, 4.25rem);   /* the size of the price */
+  container-type: inline-size;
 }
 
 /* The logo fills the right of the card: from the top it comes down to just above
@@ -294,7 +302,8 @@ a { color: inherit; }
   margin-top: 0.6rem;
   font-family: var(--text);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: min(0.9rem, 4.8cqi);   /* one line at every card size, so the logo stays clear of "a month" */
+  white-space: nowrap;
 }
 
 @keyframes pass-land {
@@ -555,7 +564,7 @@ figcaption {
 
 @media (max-width: 374px) {
   .pass { --amt: 2.9rem; }
-  .pass-note { font-size: 0.82rem; }
+  .masthead .btn { font-size: 0.75rem; letter-spacing: 0; padding-inline: 0.5em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
