@@ -162,9 +162,3 @@ for name, (fn, crop, blurs, widths) in SPEC.items():
         path = os.path.join(OUT, f"{name}-{w}.jpg")
         out.save(path, "JPEG", quality=80, optimize=True, progressive=True)
         print(f"{name}-{w}.jpg  {w}x{h}  {os.path.getsize(path)//1024} KB")
-
-# Social share card (1200x630) from the hero frame
-im = Image.open(os.path.join(OUT, "hero-1800.jpg"))
-card = ImageOps.fit(im, (1200, 630), Image.LANCZOS, centering=(0.5, 0.4))
-card.save(os.path.join(OUT, "share-card.jpg"), "JPEG", quality=82, optimize=True, progressive=True)
-print("share-card.jpg 1200x630", os.path.getsize(os.path.join(OUT, "share-card.jpg"))//1024, "KB")

@@ -786,11 +786,34 @@ def beside(mark_h, ink):
     return im
 
 
+def share_card(path):
+    """Link-preview image (1200x630): the logo as it stands in the site's header, on the site's blue."""
+    W_, H_ = 1200, 630
+    card = Image.new("RGBA", (W_, H_), BLUE + (255,))
+    mark_h = 400
+    art = scaled(drawing, mark_h)
+    font = name_font(mark_h * 0.105)
+    text, track = "NEWARK COWORKS", mark_h * 0.105 * 0.03          # capitals and spacing as in the header
+    widths = [font.getlength(ch) for ch in text]
+    tw = sum(widths) + track * (len(text) - 1)
+    l, t, r, b = font.getbbox(text, anchor="ls")
+    gap = round(mark_h * 0.07)
+    y0 = (H_ - (art.height + gap - t + b)) // 2
+    card.alpha_composite(art, ((W_ - art.width) // 2, y0))
+    d = ImageDraw.Draw(card)
+    x, y = (W_ - tw) / 2, y0 + art.height + gap - t
+    for ch, w_ in zip(text, widths):
+        d.text((x, y), ch, font=font, fill=WHITE_RGB + (255,), anchor="ls")
+        x += w_ + track
+    card.convert("RGB").save(path, "JPEG", quality=88, optimize=True, progressive=True)
+
+
 # --- the site
 scaled(drawing, 336).save(os.path.join(SITE, "images", "logo-mark.webp"), quality=92, method=6)
 tile(32, 7).save(os.path.join(SITE, "favicon-32.png"), optimize=True)
 tile(192, 40).save(os.path.join(SITE, "favicon-192.png"), optimize=True)
 tile(180, 0).save(os.path.join(SITE, "apple-touch-icon.png"), optimize=True)
+share_card(os.path.join(SITE, "images", "share-logo.jpg"))
 
 # --- logo files to hand out
 if FILES:

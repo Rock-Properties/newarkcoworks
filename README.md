@@ -10,7 +10,7 @@ It is a plain static site: one HTML page, one stylesheet, no build step and no J
 | --- | --- |
 | `index.html` | The whole page: hero, the space, membership, scholarship, getting here, hosts, visit |
 | `styles.css` | All styling. Colors and fonts are set once at the top under `:root` |
-| `images/` | Web-ready photos (two sizes each) and `share-card.jpg` for link previews |
+| `images/` | Web-ready photos (two sizes each), the logo, and `share-logo.jpg`, the logo picture for link previews (made by `tools/build_logo.py`) |
 | `fonts/` | TeX Gyre Adventor (regular and bold), the free stand-in for Century Gothic, the font of rock.properties; self-hosted, with its license. Visitors who have Century Gothic installed see that instead |
 | `images/logo-mark.webp` | The logo: the House of Prayer and the Plume House, drawn from a photo of Broad Street |
 | `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | Browser tab and home-screen icons, made from the logo |
