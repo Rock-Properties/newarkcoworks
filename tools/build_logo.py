@@ -738,7 +738,7 @@ drawing = Image.fromarray(cv2.cvtColor(np.clip(mark, 0, 255).astype(np.uint8), c
 
 
 # ================================================================ exports
-NIGHT, BLUE, WHITE_RGB = (13, 27, 64), (29, 67, 166), (255, 255, 255)
+NIGHT, BLUE, WHITE_RGB = (13, 27, 64), (78, 118, 186), (255, 255, 255)
 
 
 def scaled(im, height):

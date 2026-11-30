@@ -19,7 +19,7 @@
 }
 
 :root {
-  --blue: #1d43a6;        /* Broad Street sky */
+  --blue: #4e76ba;        /* Broad Street sky */
   --night: #0d1b40;       /* evening sky, used for text */
   --amber: #ebc18f;       /* cove lighting */
   --amber-deep: #cfaa7e;
@@ -114,7 +114,7 @@ a { color: inherit; }
 .btn-amber:hover { background: #efcca3; }
 
 .btn-blue { background: var(--blue); color: var(--white); }
-.btn-blue:hover { background: #17378b; }
+.btn-blue:hover { background: #406199; }
 
 .btn-night { background: var(--night); color: var(--white); }
 .btn-night:hover { background: #1a2c61; }
