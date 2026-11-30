@@ -67,8 +67,11 @@ figure { margin: 0; }
 
 a { color: inherit; }
 
+/* Focus ring: navy on light grounds, white on the blue and navy ones, so it shows
+   clearly everywhere without relying on colour (the light tan is too close in
+   lightness to the blue and the white to be seen by everyone). */
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--night);
   outline-offset: 3px;
 }
 
@@ -90,6 +93,11 @@ a { color: inherit; }
   font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
+.top :focus-visible,
+.band-blue :focus-visible,
+.band-night :focus-visible,
+.foot :focus-visible,
+.skip-link:focus-visible { outline-color: var(--white); }
 
 /* Buttons and links */
 
@@ -110,7 +118,8 @@ a { color: inherit; }
 
 .btn-small { font-size: 0.95rem; padding: 0.7em 1.1em; }
 
-.btn-amber { background: var(--amber); color: var(--night); }
+/* A navy edge so the tan button stands out as a shape on the blue as well as on white */
+.btn-amber { background: var(--amber); color: var(--night); border-color: var(--night); }
 .btn-amber:hover { background: #efcca3; }
 
 .btn-blue { background: var(--blue); color: var(--white); }
@@ -306,7 +315,6 @@ a { color: inherit; }
 .band-amber { background: var(--amber); }
 .band-blue { background: var(--blue); color: var(--white); }
 
-.band-amber :focus-visible { outline-color: var(--night); }
 
 .intro {
   display: grid;
