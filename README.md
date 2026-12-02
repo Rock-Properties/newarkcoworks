@@ -22,7 +22,7 @@ It is a plain static site: one HTML page, one stylesheet, no build step and no J
 
 - **Price or opening date**: search `index.html` for `$150` and `January 1, 2027`. They appear in the page text, the pass in the hero, and the `<meta>` descriptions at the top.
 - **Contact details**: search `index.html` for `mailto:` and `tel:` to find every one. They are also in the JSON block in `<head>`.
-- **Membership application**: the three "Become a member" buttons open a Microsoft Form. Search `index.html` for `forms.cloud.microsoft` to find them and replace the `href` to send people somewhere else.
+- **Membership application**: the three "Apply Now" buttons open a Microsoft Form. Search `index.html` for `forms.cloud.microsoft` to find them and replace the `href` to send people somewhere else.
 - **Scholarship application**: the "Apply for a scholarship" button opens its own Microsoft Form, found the same way.
 - **Photos**: put new originals in a folder and run
 
