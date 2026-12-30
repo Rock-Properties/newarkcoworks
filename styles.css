@@ -418,6 +418,15 @@ figcaption {
 
 /* Getting here */
 
+/* The skyline runs edge to edge between the scholarship and Getting here. On phones it keeps
+   its height and is cropped at the sides, towards the bridge and the towers. */
+.skyline img {
+  width: 100%;
+  height: clamp(17rem, 38vw, 40rem);
+  object-fit: cover;
+  object-position: 72% 35%;
+}
+
 .place {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
